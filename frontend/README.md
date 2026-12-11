@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorkFlowHub — Premium SaaS Frontend Prototype
 
-## Getting Started
+Production-style Next.js + TypeScript + TanStack Query + Tailwind + Lucide frontend aligned to the supplied WorkFlowHub specification and the uploaded Spring Boot backend.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Default mode is `mock`, so every screen works without a running backend. Set `NEXT_PUBLIC_API_MODE=real` to use the API client against the Spring Boot backend.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app` — route-level pages and layouts; every major route is isolated in its own file.
+- `src/components` — reusable UI and application shell.
+- `src/features` — domain components grouped by business capability.
+- `src/lib/api` — typed API client, endpoint services, query keys and mock adapters.
+- `src/lib/mock` — realistic prototype data and local mutation behavior.
+- `src/hooks` — reusable query/mutation hooks.
+- `src/types` — domain contracts mirroring backend DTOs/enums.
 
-## Learn More
+## Backend coverage
 
-To learn more about Next.js, take a look at the following resources:
+The client maps to the uploaded controllers for auth, organizations, members, invitations, projects, project members/teams, tasks, teams/team members, employee profiles and CSRF. Activity, notification feeds and task comments are intentionally mocked because the supplied backend currently exposes entities/repositories for some of these concepts but no corresponding REST controller in the uploaded source.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## UX principles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The prototype includes responsive mobile layouts, loading/empty/error states, optimistic-feeling interactions, confirmation dialogs, toast feedback, role-aware controls, organization switching, command-style navigation, pagination/filter/search patterns and realtime-style activity indicators.
